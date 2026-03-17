@@ -148,7 +148,7 @@ export function PredictionForm({ onResult }: PredictionFormProps) {
       if (ageA) body.age_a = parseFloat(ageA)
       if (ageB) body.age_b = parseFloat(ageB)
 
-      const response = await fetch("http://localhost:8000/predict", {
+      const response = await fetch("https://back-prediccion-jop5.onrender.com/predict", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
