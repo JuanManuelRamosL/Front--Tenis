@@ -7,28 +7,28 @@ import { useFavorites } from "@/lib/favorites-context";
 import { Heart, Search, X, Trophy, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-// Top ATP players list for suggestions
+// Top ATP players list for suggestions (actualizado al 21/03/2026)
 const TOP_PLAYERS = [
+  { name: "Carlos Alcaraz", country: "España", ranking: 1 },
   { name: "Jannik Sinner", country: "Italia", ranking: 2 },
-  { name: "Carlos Alcaraz", country: "Espana", ranking: 1 },
   { name: "Alexander Zverev", country: "Alemania", ranking: 3 },
   { name: "Novak Djokovic", country: "Serbia", ranking: 4 },
-  { name: "Daniil Medvedev", country: "Rusia", ranking: 5 },
+  { name: "Felix Auger-Aliassime", country: "Canadá", ranking: 5 },
   { name: "Taylor Fritz", country: "USA", ranking: 6 },
-  { name: "Casper Ruud", country: "Noruega", ranking: 7 },
-  { name: "Alex de Minaur", country: "Australia", ranking: 8 },
-  { name: "Andrey Rublev", country: "Rusia", ranking: 9 },
-  { name: "Grigor Dimitrov", country: "Bulgaria", ranking: 10 },
-  { name: "Stefanos Tsitsipas", country: "Grecia", ranking: 11 },
-  { name: "Tommy Paul", country: "USA", ranking: 12 },
-  { name: "Holger Rune", country: "Dinamarca", ranking: 13 },
-  { name: "Hubert Hurkacz", country: "Polonia", ranking: 14 },
-  { name: "Frances Tiafoe", country: "USA", ranking: 15 },
-  { name: "Lorenzo Musetti", country: "Italia", ranking: 16 },
-  { name: "Ugo Humbert", country: "Francia", ranking: 17 },
-  { name: "Sebastian Korda", country: "USA", ranking: 18 },
-  { name: "Ben Shelton", country: "USA", ranking: 19 },
-  { name: "Felix Auger-Aliassime", country: "Canada", ranking: 20 },
+  { name: "Alex de Minaur", country: "Australia", ranking: 7 },
+  { name: "Lorenzo Musetti", country: "Italia", ranking: 8 },
+  { name: "Ben Shelton", country: "USA", ranking: 9 },
+  { name: "Jack Draper", country: "Gran Bretaña", ranking: 10 },
+  { name: "Alexander Bublik", country: "Kazajistán", ranking: 11 },
+  { name: "Casper Ruud", country: "Noruega", ranking: 12 },
+  { name: "Daniil Medvedev", country: "Rusia", ranking: 13 },
+  { name: "Alejandro Davidovich Fokina", country: "España", ranking: 14 },
+  { name: "Holger Rune", country: "Dinamarca", ranking: 15 },
+  { name: "Andrey Rublev", country: "Rusia", ranking: 16 },
+  { name: "Jiri Lehecka", country: "Rep. Checa", ranking: 17 },
+  { name: "Karen Khachanov", country: "Rusia", ranking: 18 },
+  { name: "Jakub Mensik", country: "Rep. Checa", ranking: 19 },
+  { name: "Tommy Paul", country: "USA", ranking: 20 },
 ];
 
 export default function PlayersPage() {

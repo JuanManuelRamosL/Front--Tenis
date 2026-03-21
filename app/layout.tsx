@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
 import { FavoritesProvider } from "@/lib/favorites-context";
+import { Footer } from "@/components/Foter";
 
 const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
@@ -39,6 +40,7 @@ export default function RootLayout({
         </FavoritesProvider>
         <Analytics />
       </body>
+      <Footer></Footer>
     </html>
   );
 }
