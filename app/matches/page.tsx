@@ -100,7 +100,16 @@ export default function MatchesPage() {
                   </div>
 
                   <button
-                    onClick={() => (window.location.href = "/")}
+                    onClick={() => {
+                      const params = new URLSearchParams({
+                        playerA: match.home_team,
+                        playerB: match.away_team,
+                        oddsA: String(homeOdds),
+                        oddsB: String(awayOdds),
+                      });
+
+                      window.location.href = `/?${params.toString()}`;
+                    }}
                     className="w-full py-3 rounded-xl bg-secondary hover:bg-primary hover:text-primary-foreground transition-all font-bold text-xs uppercase tracking-widest"
                   >
                     Analizar Pronóstico

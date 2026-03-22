@@ -1,5 +1,5 @@
 "use client";
-
+import { useSearchParams } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -260,7 +260,7 @@ export function PredictionForm({ onResult }: PredictionFormProps) {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<PredictionResult | null>(null);
   const [showOdds, setShowOdds] = useState(false);
-
+  const searchParams = useSearchParams();
   // Player state
   const [playerA, setPlayerA] = useState("");
   const [playerB, setPlayerB] = useState("");
@@ -345,6 +345,29 @@ export function PredictionForm({ onResult }: PredictionFormProps) {
   };
 
   const favoriteNames = favorites.map((f) => f.name);
+
+  useEffect(() => {
+    const playerAParam = searchParams.get("playerA");
+    const playerBParam = searchParams.get("playerB");
+    const oddsAParam = searchParams.get("oddsA");
+    const oddsBParam = searchParams.get("oddsB");
+
+    if (playerAParam) setPlayerA(playerAParam);
+    if (playerBParam) setPlayerB(playerBParam);
+    if (oddsAParam) setOddsA(oddsAParam);
+    if (oddsBParam) setOddsB(oddsBParam);
+
+    // opcional: autoseleccionar data del JSON
+    if (playerAParam) {
+      const foundA = players.find((p) => p.name === playerAParam);
+      if (foundA) setDataA(foundA);
+    }
+
+    if (playerBParam) {
+      const foundB = players.find((p) => p.name === playerBParam);
+      if (foundB) setDataB(foundB);
+    }
+  }, []);
 
   return (
     <div className="space-y-6">
