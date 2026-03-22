@@ -1,4 +1,5 @@
 import { PredictionForm } from "@/components/prediction-form";
+import { Suspense } from "react";
 
 export default function HomePage() {
   return (
@@ -32,7 +33,9 @@ export default function HomePage() {
               <h2 className="text-xl font-semibold text-foreground mb-6">
                 Nueva Prediccion
               </h2>
-              <PredictionForm />
+              <Suspense fallback={<div>Cargando...</div>}>
+                <PredictionForm />
+              </Suspense>
             </div>
           </div>
 
