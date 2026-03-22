@@ -1,28 +1,29 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Menu, X, User, LogOut, Settings } from "lucide-react"
-import { useState } from "react"
+} from "@/components/ui/dropdown-menu";
+import { Menu, X, User, LogOut, Settings } from "lucide-react";
+import { useState } from "react";
 
 const navItems = [
   { href: "/", label: "Predicciones" },
   { href: "/players", label: "Jugadores" },
+  { href: "/matches", label: "Partidos" },
   { href: "/profile", label: "Perfil" },
-]
+];
 
 export function Navbar() {
-  const pathname = usePathname()
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const pathname = usePathname();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 glass-strong">
@@ -58,7 +59,7 @@ export function Navbar() {
                   "px-4 py-2 text-sm font-medium rounded-lg transition-colors",
                   pathname === item.href
                     ? "text-primary bg-primary/10"
-                    : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary",
                 )}
               >
                 {item.label}
@@ -69,12 +70,19 @@ export function Navbar() {
           {/* Desktop Auth */}
           <div className="hidden md:flex md:items-center md:gap-3">
             <Link href="/login">
-              <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-muted-foreground hover:text-foreground"
+              >
                 Iniciar Sesion
               </Button>
             </Link>
             <Link href="/login">
-              <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 glow-green-sm">
+              <Button
+                size="sm"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 glow-green-sm"
+              >
                 Registrarse
               </Button>
             </Link>
@@ -86,7 +94,11 @@ export function Navbar() {
             className="md:hidden p-2 text-muted-foreground hover:text-foreground"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
-            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {mobileMenuOpen ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
           </button>
         </div>
       </div>
@@ -104,7 +116,7 @@ export function Navbar() {
                   "block px-4 py-2 text-sm font-medium rounded-lg transition-colors",
                   pathname === item.href
                     ? "text-primary bg-primary/10"
-                    : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary",
                 )}
               >
                 {item.label}
@@ -112,12 +124,19 @@ export function Navbar() {
             ))}
             <div className="pt-3 border-t border-border space-y-2">
               <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
-                <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="w-full justify-start text-muted-foreground"
+                >
                   Iniciar Sesion
                 </Button>
               </Link>
               <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
-                <Button size="sm" className="w-full bg-primary text-primary-foreground">
+                <Button
+                  size="sm"
+                  className="w-full bg-primary text-primary-foreground"
+                >
                   Registrarse
                 </Button>
               </Link>
@@ -126,5 +145,5 @@ export function Navbar() {
         </div>
       )}
     </nav>
-  )
+  );
 }
